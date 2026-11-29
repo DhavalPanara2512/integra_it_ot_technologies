@@ -5,11 +5,16 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 96px;
     color-scheme: dark;
+    overflow-x: clip;
+    max-width: 100%;
   }
 
   body {
-    @apply m-0 bg-[#08101d] font-sans text-slate-100 antialiased relative overflow-x-hidden selection:bg-integra-blue/30 selection:text-white;
+    @apply m-0 bg-[#08101d] font-sans text-slate-100 antialiased relative selection:bg-integra-blue/30 selection:text-white;
+    overflow-x: clip;
+    max-width: 100%;
     background-image:
       radial-gradient(circle at 15% 15%, rgba(14, 165, 233, 0.12), transparent 45%),
       radial-gradient(circle at 85% 75%, rgba(249, 115, 22, 0.08), transparent 40%),
@@ -25,31 +30,35 @@
 
 @layer components {
   .shell {
-    @apply mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-12;
+    @apply mx-auto w-full max-w-[1400px] px-4 sm:px-8 lg:px-12;
   }
 
   .panel {
     @apply rounded-2xl border border-white/10 bg-[#0e1726]/80 shadow-2xl backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-sky-500/50 hover:shadow-sky-500/10 hover:shadow-2xl;
   }
 
+  .panel-static {
+    @apply rounded-2xl border border-white/10 bg-[#0e1726]/90 shadow-2xl backdrop-blur-md;
+  }
+
   .section-space {
-    @apply py-8 sm:py-10 lg:py-12 relative;
+    @apply py-8 sm:py-10 lg:py-12 relative overflow-x-clip scroll-mt-24;
   }
 
   .eyebrow {
-    @apply inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-[#0e1726] px-4 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-sky-400 shadow-md;
+    @apply inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-[#0e1726] px-3.5 sm:px-4 py-1 sm:py-1.5 font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] sm:tracking-[0.2em] text-sky-400 shadow-md max-w-full;
   }
 
   .section-title {
-    @apply font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl;
+    @apply font-display text-[1.65rem] leading-[1.2] font-bold tracking-tight text-white sm:text-4xl lg:text-5xl;
   }
 
   .section-copy {
-    @apply max-w-5xl text-base leading-7 text-slate-300;
+    @apply max-w-5xl text-sm sm:text-base leading-6 sm:leading-7 text-slate-300;
   }
 
   .action-link {
-    @apply inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-400 hover:bg-sky-500/10 hover:text-sky-300 focus:outline-none focus:ring-2 focus:ring-sky-400 focus:ring-offset-2;
+    @apply inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 sm:px-6 py-3 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-400 hover:bg-sky-500/10 hover:text-sky-300 focus:outline-none focus:ring-2 focus:ring-sky-400 focus:ring-offset-2;
   }
 }
 
@@ -276,6 +285,96 @@
   background: linear-gradient(90deg, #38bdf8, #f97316);
   z-index: 100;
   transition: width 0.1s linear;
+}
+
+@keyframes mobileDrawerIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-mobile-drawer {
+  animation: mobileDrawerIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Custom PI Vision Symbol Live Animations */
+@keyframes spinRotor {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.spin-fast {
+  animation: spinRotor 1.1s linear infinite;
+}
+
+.spin-med {
+  animation: spinRotor 1.8s linear infinite;
+}
+
+@keyframes circleBlinkFill {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.28; }
+}
+
+.alarm-circle-blink {
+  animation: circleBlinkFill 1.1s ease-in-out infinite;
+}
+
+.sim-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.22);
+  outline: none;
+}
+
+.sim-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #38bdf8;
+  border: 2px solid #ffffff;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.7);
+}
+
+.sim-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #38bdf8;
+  border: 2px solid #ffffff;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.7);
+}
+
+/* Custom Dark-Cyan Scrollbar for Services Workspace Panels */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(56, 189, 248, 0.55) rgba(8, 16, 29, 0.6);
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 7px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(8, 16, 29, 0.6);
+  border-radius: 999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #38bdf8, #0284c7);
+  border-radius: 999px;
 }
 
 

@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { brand, navigation } from "../../data/siteContent";
 
@@ -6,12 +6,21 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [headerBottom, setHeaderBottom] = useState(65);
+  const headerRef = useRef(null);
   const location = useLocation();
 
   // Close mobile menu on route change
   useEffect(() => {
     setOpen(false);
   }, [location.pathname]);
+
+  // Keep drawer anchored cleanly below header bottom edge
+  const syncHeaderBottom = () => {
+    if (headerRef.current) {
+      setHeaderBottom(Math.round(headerRef.current.getBoundingClientRect().bottom));
+    }
+  };
 
   // Handle scroll state and progress line
   useEffect(() => {
@@ -22,15 +31,22 @@ export default function Navbar() {
       if (totalHeight > 0) {
         setScrollProgress((window.scrollY / totalHeight) * 100);
       }
+      syncHeaderBottom();
     };
 
+    syncHeaderBottom();
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("resize", syncHeaderBottom, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", syncHeaderBottom);
+    };
   }, []);
 
-  // Body scroll lock when mobile menu is open
+  // Body scroll lock & dynamic header measurement when mobile menu opens
   useEffect(() => {
     if (open) {
+      syncHeaderBottom();
       document.body.style.overflow = "hidden";
     } else {
       document.body.style.overflow = "";
@@ -53,10 +69,11 @@ export default function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 border-b transition-all duration-300 ${
+      ref={headerRef}
+      className={`sticky top-0 z-50 w-full border-b transition-all duration-300 ${
         scrolled
-          ? "border-white/15 bg-[#08101d]/95 backdrop-blur-md shadow-2xl py-2.5 sm:py-3"
-          : "border-white/10 bg-[#08101d]/85 backdrop-blur-sm py-3 sm:py-4"
+          ? "border-white/15 bg-[#08101d] shadow-2xl py-2.5 sm:py-3"
+          : "border-white/10 bg-[#08101d]/95 backdrop-blur-md py-3 sm:py-3.5"
       }`}
     >
       {/* Scroll Progress Indicator Line */}
@@ -65,7 +82,7 @@ export default function Navbar() {
         style={{ width: `${scrollProgress}%` }}
       />
 
-      <div className="shell flex items-center justify-between gap-4 sm:gap-6">
+      <div className="shell flex items-center justify-between gap-3 sm:gap-6">
         {/* LOGO & BRANDING */}
         <Link
           to="/"
@@ -76,14 +93,14 @@ export default function Navbar() {
             <img
               src={brand.logo}
               alt={brand.logoAlt}
-              className="h-8 sm:h-10 md:h-11 w-auto max-w-[120px] sm:max-w-none object-contain"
+              className="h-8 sm:h-10 md:h-11 w-auto max-w-[110px] sm:max-w-none object-contain"
             />
           </div>
-          <div className="truncate">
-            <div className="font-display text-sm sm:text-base md:text-lg font-bold text-white tracking-tight truncate">
+          <div className="min-w-0">
+            <div className="font-display text-[13px] min-[375px]:text-sm sm:text-base md:text-lg font-bold text-white tracking-tight truncate">
               {brand.companyName}
             </div>
-            <div className="hidden xs:block text-[9px] sm:text-[10px] font-mono font-bold uppercase tracking-[0.2em] sm:tracking-[0.25em] text-sky-400 truncate">
+            <div className="hidden min-[400px]:block text-[9px] sm:text-[10px] font-mono font-bold uppercase tracking-[0.18em] sm:tracking-[0.25em] text-sky-400 truncate">
               {brand.tagline}
             </div>
           </div>
@@ -92,25 +109,25 @@ export default function Navbar() {
         {/* ACCESSIBLE MOBILE HAMBURGER BUTTON (Min 44x44px Touch Target) */}
         <button
           type="button"
-          className="relative inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-slate-200 md:hidden hover:border-sky-400/50 hover:bg-white/10 hover:text-white transition-all focus:outline-none focus:ring-2 focus:ring-sky-400 focus:ring-offset-2 focus:ring-offset-[#08101d]"
+          className="relative inline-flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-slate-200 md:hidden hover:border-sky-400/50 hover:bg-white/10 hover:text-white transition-all focus:outline-none focus:ring-2 focus:ring-sky-400 focus:ring-offset-2 focus:ring-offset-[#08101d]"
           aria-expanded={open}
           aria-label={open ? "Close menu" : "Open menu"}
           onClick={() => setOpen((prev) => !prev)}
         >
-          <div className="relative h-4 w-5 flex flex-col justify-between">
+          <div className="relative h-3.5 w-5">
             <span
-              className={`h-0.5 w-full rounded-full bg-current transition-all duration-300 origin-top-left ${
-                open ? "rotate-45 translate-x-0.5 -translate-y-0.5" : ""
+              className={`absolute left-0 top-0 h-0.5 w-full rounded-full bg-current transition-all duration-300 origin-center ${
+                open ? "translate-y-[6px] rotate-45" : ""
               }`}
             />
             <span
-              className={`h-0.5 w-full rounded-full bg-current transition-all duration-200 ${
+              className={`absolute left-0 top-[6px] h-0.5 w-full rounded-full bg-current transition-all duration-200 origin-center ${
                 open ? "opacity-0 scale-x-0" : "opacity-100"
               }`}
             />
             <span
-              className={`h-0.5 w-full rounded-full bg-current transition-all duration-300 origin-bottom-left ${
-                open ? "-rotate-45 translate-x-0.5 translate-y-0.5" : ""
+              className={`absolute left-0 top-[12px] h-0.5 w-full rounded-full bg-current transition-all duration-300 origin-center ${
+                open ? "-translate-y-[6px] -rotate-45" : ""
               }`}
             />
           </div>
@@ -147,22 +164,24 @@ export default function Navbar() {
       {/* MOBILE NAVIGATION OVERLAY & STABLE FULL-SCREEN DRAWER */}
       {open && (
         <div
-          className="fixed inset-0 top-[61px] sm:top-[69px] z-50 bg-[#08101d] md:hidden flex flex-col justify-between overflow-y-auto animate-fadeIn"
-          style={{ height: "calc(100dvh - 61px)" }}
+          className="fixed inset-x-0 z-50 bg-[#08101d] border-t border-white/10 md:hidden flex flex-col justify-between overflow-y-auto animate-mobile-drawer"
+          style={{
+            top: `${headerBottom}px`,
+            height: `calc(100dvh - ${headerBottom}px)`,
+          }}
         >
-          {/* Backdrop blur effect */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#08101d] via-[#08101d]/98 to-[#060c17] pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#08101d] via-[#08101d] to-[#060c17] pointer-events-none" />
 
-          <div className="shell relative z-10 py-6 flex flex-col justify-between flex-1 min-h-full">
+          <div className="shell relative z-10 py-6 flex flex-col justify-between flex-1">
             {/* ALL NAVIGATION LINKS AT ONCE */}
-            <nav className="flex flex-col gap-2.5">
+            <nav className="flex flex-col gap-2.5" aria-label="Mobile Navigation">
               {navigation.map((item) => (
                 <NavLink
                   key={item.to}
                   to={item.to}
                   onClick={() => setOpen(false)}
                   className={({ isActive }) =>
-                    `flex items-center justify-between rounded-2xl px-5 py-4 text-base font-bold transition-all ${
+                    `flex items-center justify-between rounded-2xl px-5 py-3.5 text-base font-bold transition-all ${
                       isActive
                         ? "bg-sky-500/20 text-sky-400 border border-sky-400/50 shadow-lg shadow-sky-500/10"
                         : "bg-white/[0.03] text-slate-200 border border-white/10 hover:border-sky-400/30 hover:bg-white/10 hover:text-white"

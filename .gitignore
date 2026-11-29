@@ -13,3 +13,4 @@ backend/.mypy_cache/
 *.sqlite3
 .DS_Store 
 backup/
+backup_before_services_upgrade/

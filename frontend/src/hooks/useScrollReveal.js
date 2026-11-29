@@ -18,10 +18,10 @@ export default function useScrollReveal(options = {}) {
 
     window.addEventListener("scroll", handleScroll, { passive: true });
 
-    // Lower threshold on mobile screens (<768px) to prevent elements from staying hidden
+    // Lower threshold on mobile screens (<768px) to prevent tall containers from staying hidden
     const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
-    const effectiveThreshold = isMobile ? Math.min(options.threshold || 0.1, 0.05) : (options.threshold || 0.12);
-    const effectiveRootMargin = isMobile ? "0px 0px 50px 0px" : (options.rootMargin || "0px 0px -40px 0px");
+    const effectiveThreshold = isMobile ? 0.02 : (options.threshold || 0.12);
+    const effectiveRootMargin = isMobile ? "0px 0px 80px 0px" : (options.rootMargin || "0px 0px -40px 0px");
 
     const observer = new IntersectionObserver(
       ([entry]) => {

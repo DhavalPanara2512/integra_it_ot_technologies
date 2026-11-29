@@ -22,22 +22,22 @@ export default function IndustriesPage() {
             revealType="horizontal"
           />
           
-          <div ref={gridRef} className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div ref={gridRef} className="mt-8 sm:mt-10 grid gap-5 sm:gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {industriesContent.industries.map((industry, idx) => {
               const Tag = industry.href ? Link : "article";
-              // Alternating directional entrance per card (Left -> Right -> Left -> Right)
-              const altMotion = idx % 2 === 0 ? "-translate-x-10" : "translate-x-10";
+              // Vertical entrance on mobile; alternating horizontal reveal on sm+
+              const altMotion = idx % 2 === 0 ? "translate-y-6 sm:translate-y-0 sm:-translate-x-10" : "translate-y-6 sm:translate-y-0 sm:translate-x-10";
 
               return (
                 <Tag
                   key={industry.title}
                   to={industry.href}
                   style={{ transitionDelay: `${idx * 120}ms` }}
-                  className={`panel group overflow-hidden flex flex-col justify-between border border-white/10 bg-[#0e1726]/80 hover:border-sky-500/40 shadow-2xl transition-all duration-700 ${
-                    gridVisible ? "opacity-100 translate-x-0" : `opacity-0 ${altMotion}`
+                  className={`panel group min-w-0 overflow-hidden flex flex-col justify-between border border-white/10 bg-[#0e1726]/80 hover:border-sky-500/40 shadow-2xl transition-all duration-700 ${
+                    gridVisible ? "opacity-100 translate-x-0 translate-y-0" : `opacity-0 ${altMotion}`
                   }`}
                 >
-                  <div className="relative h-52 overflow-hidden">
+                  <div className="relative h-48 sm:h-52 overflow-hidden">
                     <img src={industry.image} alt={industry.title} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0e1726] via-[#0e1726]/30 to-transparent" />
                     
@@ -67,12 +67,12 @@ export default function IndustriesPage() {
           ctaVisible ? "scale-100 opacity-100" : "scale-105 opacity-0"
         }`} />
         <div className="shell relative space-y-4 py-4">
-          <h2 className={`font-display text-3xl font-bold tracking-tight transition-all duration-700 ${
+          <h2 className={`font-display text-2xl sm:text-3xl font-bold tracking-tight transition-all duration-700 ${
             ctaVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
           }`}>
             {industriesContent.cta.title}
           </h2>
-          <p className={`max-w-4xl text-sm sm:text-base leading-7 text-slate-300 transition-all duration-700 delay-150 ${
+          <p className={`max-w-4xl text-sm sm:text-base leading-6 sm:leading-7 text-slate-300 transition-all duration-700 delay-150 ${
             ctaVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
           }`}>
             {industriesContent.cta.body}

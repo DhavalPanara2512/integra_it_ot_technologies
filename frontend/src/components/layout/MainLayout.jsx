@@ -4,9 +4,9 @@ import Navbar from "./Navbar";
 
 export default function MainLayout() {
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen flex flex-col overflow-x-clip">
       <Navbar />
-      <main>
+      <main className="flex-1 min-w-0">
         <Outlet />
       </main>
       <Footer />

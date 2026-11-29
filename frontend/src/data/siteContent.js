@@ -292,6 +292,7 @@ export const servicesContent = {
   services: [
     {
       title: "AVEVA PI System Engineering",
+      image: "/legacy-assets/images/pi-system.jpg",
       description:
         "Complete execution framework covering data archive migrations, asset framework mapping infrastructure, and customized real-time processing visuals for plant-wide visibility.",
       items: [
@@ -304,6 +305,7 @@ export const servicesContent = {
     },
     {
       title: "SCADA & Automation Systems",
+      image: "/legacy-assets/images/scada.jpg",
       description:
         "Ergonomic HMI automation engineered directly for production line clarity, process control tracking, and precise shift telemetry loop management across plant environments.",
       items: [
@@ -315,6 +317,7 @@ export const servicesContent = {
     },
     {
       title: "Operational Data Analytics",
+      image: "/legacy-assets/images/powerbi.jpg",
       description:
         "Extracting raw historian tables and processing loop registries to build responsive analytical tracking modules and executive corporate insight dashboards.",
       items: [
@@ -326,6 +329,7 @@ export const servicesContent = {
     },
     {
       title: "Industrial OT Cybersecurity",
+      image: "/legacy-assets/images/cybersecurity.jpg",
       description:
         "Securing plant networks from environmental and digital threat vectors without creating pipeline latency issues or asset operational processing loop hazards.",
       items: [
@@ -337,6 +341,7 @@ export const servicesContent = {
     },
     {
       title: "Annual Maintenance Contracts (AMC)",
+      image: "/legacy-assets/images/company-bg.jpg",
       description:
         "Comprehensive SLA programs engineered to maximize uptime, audit process tag integrity, and keep server systems completely patched and performant.",
       items: [
@@ -348,6 +353,7 @@ export const servicesContent = {
     },
     {
       title: "IT/OT Network Integration",
+      image: "/legacy-assets/images/about-banner.jpg",
       description:
         "Bridging enterprise IT systems with plant-floor OT infrastructure enabling secure, seamless data flow from PLC to ERP without compromising operational safety.",
       items: [

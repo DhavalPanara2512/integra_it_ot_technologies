@@ -37,18 +37,18 @@ export default function ContactPage() {
 
       <section className="section-space">
         <div ref={contactRef} className="shell grid gap-6 sm:gap-8 xl:grid-cols-[0.95fr_1.05fr]">
-          <div className={`space-y-4 sm:space-y-6 transition-all duration-800 ${
-            contactVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-6 sm:-translate-x-12"
+          <div className={`min-w-0 space-y-4 sm:space-y-6 transition-all duration-800 ${
+            contactVisible ? "opacity-100 translate-x-0 translate-y-0" : "opacity-0 translate-y-6 sm:translate-y-0 sm:-translate-x-12"
           }`}>
             {contactContent.infoCards.map((item) => (
               <article key={item.title} className="panel p-4 sm:p-6 border border-white/10 bg-[#0e1726]/80 overflow-hidden">
                 <div className="text-[10px] sm:text-xs font-mono font-bold uppercase tracking-[0.2em] text-sky-400">{item.title}</div>
                 {item.href ? (
-                  <a href={item.href} className="mt-2 sm:mt-3 block text-base sm:text-lg font-bold text-white hover:text-sky-300 transition-colors break-words overflow-wrap-anywhere">
+                  <a href={item.href} className="mt-2 sm:mt-3 block text-base sm:text-lg font-bold text-white hover:text-sky-300 transition-colors break-all sm:break-words">
                     {item.value}
                   </a>
                 ) : (
-                  <p className="mt-2 sm:mt-3 text-base sm:text-lg font-bold text-white break-words overflow-wrap-anywhere">{item.value}</p>
+                  <p className="mt-2 sm:mt-3 text-base sm:text-lg font-bold text-white break-words">{item.value}</p>
                 )}
               </article>
             ))}
@@ -68,8 +68,8 @@ export default function ContactPage() {
             </article>
           </div>
 
-          <article className={`panel p-4 sm:p-6 lg:p-8 border border-white/15 bg-[#0e1726]/90 shadow-2xl backdrop-blur-md transition-all duration-800 delay-150 ${
-            contactVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-6 sm:translate-x-12"
+          <article className={`panel min-w-0 p-4 sm:p-6 lg:p-8 border border-white/15 bg-[#0e1726]/90 shadow-2xl backdrop-blur-md transition-all duration-800 delay-150 ${
+            contactVisible ? "opacity-100 translate-x-0 translate-y-0" : "opacity-0 translate-y-6 sm:translate-y-0 sm:translate-x-12"
           }`}>
             <div className="space-y-2 sm:space-y-3">
               <h2 className="font-display text-xl sm:text-2xl lg:text-3xl font-bold text-white">{contactContent.form.title}</h2>

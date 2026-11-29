@@ -39,7 +39,7 @@ export default function HomePage() {
             </div>
 
             {/* STEP 2: Fluid typography headline */}
-            <h1 className="font-display text-2xl xs:text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.2] sm:leading-[1.15] text-white">
+            <h1 className="font-display text-[1.75rem] min-[375px]:text-[2rem] sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.2] sm:leading-[1.15] text-white">
               <span className="block overflow-hidden py-0.5">
                 <span className={`block transition-all duration-1000 delay-100 ${
                   heroVisible ? "opacity-100 translate-y-0 [clip-path:inset(0_0_0_0)]" : "opacity-0 translate-y-full [clip-path:inset(100%_0_0_0)]"
@@ -88,14 +88,14 @@ export default function HomePage() {
             body={homeContent.servicesIntro.body}
             revealType="mask"
           />
-          <div ref={servicesRef} className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div ref={servicesRef} className="mt-8 sm:mt-10 grid gap-5 sm:gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {homeContent.services.map((service, idx) => {
-              // Varied entrance direction per card (Left, Bottom, Right, Bottom-Left)
+              // Vertical slide on mobile to eliminate horizontal overflow; varied directional reveal on sm+
               const directions = [
-                "-translate-x-10 translate-y-0", // Card 1: from Left
-                "translate-y-12 translate-x-0",   // Card 2: from Bottom
-                "translate-x-10 translate-y-0",  // Card 3: from Right
-                "-translate-x-8 translate-y-8"   // Card 4: from Bottom-Left
+                "translate-y-6 sm:translate-y-0 sm:-translate-x-10",
+                "translate-y-8 sm:translate-y-12 sm:translate-x-0",
+                "translate-y-6 sm:translate-y-0 sm:translate-x-10",
+                "translate-y-8 sm:-translate-x-8 sm:translate-y-8"
               ];
               const cardMotion = directions[idx % directions.length];
 
@@ -103,7 +103,7 @@ export default function HomePage() {
                 <article
                   key={service.title}
                   style={{ transitionDelay: `${idx * 110}ms` }}
-                  className={`panel group overflow-hidden flex flex-col justify-between border border-white/10 bg-[#0e1726]/80 hover:border-sky-500/40 transition-all duration-700 ${
+                  className={`panel group min-w-0 overflow-hidden flex flex-col justify-between border border-white/10 bg-[#0e1726]/80 hover:border-sky-500/40 transition-all duration-700 ${
                     servicesVisible ? "opacity-100 translate-x-0 translate-y-0" : `opacity-0 ${cardMotion}`
                   }`}
                 >
@@ -136,19 +136,19 @@ export default function HomePage() {
             body={homeContent.industriesIntro.body}
             revealType="horizontal"
           />
-          <div ref={industriesRef} className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div ref={industriesRef} className="mt-8 sm:mt-10 grid gap-5 sm:gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {homeContent.industries.map((industry, idx) => {
               const Tag = industry.href ? Link : "article";
-              // Alternating directional reveal (Left -> Right -> Left -> Right)
-              const altDirection = idx % 2 === 0 ? "-translate-x-8" : "translate-x-8";
+              // Vertical slide on mobile to prevent horizontal overflow; alternating horizontal reveal on sm+
+              const altDirection = idx % 2 === 0 ? "translate-y-6 sm:translate-y-0 sm:-translate-x-8" : "translate-y-6 sm:translate-y-0 sm:translate-x-8";
 
               return (
                 <Tag
                   key={industry.title}
                   to={industry.href}
                   style={{ transitionDelay: `${idx * 120}ms` }}
-                  className={`panel group block overflow-hidden border border-white/10 bg-[#0e1726]/80 hover:border-sky-500/40 transition-all duration-700 ${
-                    industriesVisible ? "opacity-100 translate-x-0" : `opacity-0 ${altDirection}`
+                  className={`panel group block min-w-0 overflow-hidden border border-white/10 bg-[#0e1726]/80 hover:border-sky-500/40 transition-all duration-700 ${
+                    industriesVisible ? "opacity-100 translate-x-0 translate-y-0" : `opacity-0 ${altDirection}`
                   }`}
                 >
                   <div className="relative h-44 overflow-hidden">
@@ -171,28 +171,17 @@ export default function HomePage() {
 
       {/* WHY PARTNER WITH US — CONVERGENCE MOVEMENT */}
       <section className="section-space border-t border-white/10 bg-[#060c17]/60">
-        <div className="shell grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:items-center">
-          <div className="space-y-4">
+        <div className="shell grid gap-8 sm:gap-10 lg:grid-cols-[1fr_1.3fr] lg:items-center">
+          <div className="space-y-4 min-w-0">
             <SectionHeading 
               eyebrow={homeContent.whyPartner.eyebrow} 
               title={homeContent.whyPartner.title} 
               body={homeContent.whyPartner.body}
               revealType="blur"
             />
-            
-            <div className="pt-2 flex flex-wrap gap-3 font-mono text-xs font-bold">
-              <span className="inline-flex items-center gap-2 rounded-xl bg-sky-500/10 border border-sky-400/30 px-3.5 py-2 text-sky-400">
-                <span className="h-2 w-2 rounded-full bg-sky-400 animate-ping" />
-                Plant Operations First
-              </span>
-              <span className="inline-flex items-center gap-2 rounded-xl bg-integra-orange/10 border border-integra-orange/30 px-3.5 py-2 text-integra-orange">
-                <span className="h-2 w-2 rounded-full bg-integra-orange" />
-                24/7 SLA Engineering
-              </span>
-            </div>
           </div>
 
-          <div ref={partnerRef} className="grid gap-4 sm:grid-cols-2">
+          <div ref={partnerRef} className="grid gap-4 sm:grid-cols-2 min-w-0">
             {homeContent.whyPartner.items.map((item, idx) => {
               const icons = [
                 <path key="1" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L5.6 15.118a2 2 0 01-1.385-1.92V6.155a2 2 0 011.022-1.745l2.387-.796a6 6 0 013.86.517l.318.158a6 6 0 003.86.517l2.387-.796a2 2 0 012.387 1.92v7.039a2 2 0 01-1.022 1.745z" />,
@@ -205,7 +194,7 @@ export default function HomePage() {
                 <article
                   key={item.title}
                   style={{ transitionDelay: `${idx * 100}ms` }}
-                  className={`panel group p-5 relative overflow-hidden border border-white/10 bg-[#0e1726] hover:border-sky-400/50 hover:bg-[#121e33] transition-all duration-700 ${
+                  className={`panel group min-w-0 p-5 relative overflow-hidden border border-white/10 bg-[#0e1726] hover:border-sky-400/50 hover:bg-[#121e33] transition-all duration-700 ${
                     partnerVisible ? "opacity-100 translate-y-0 scale-100" : "opacity-0 translate-y-6 scale-95"
                   }`}
                 >
@@ -233,13 +222,13 @@ export default function HomePage() {
         }`} />
         <div className="shell relative space-y-4 py-4">
           <div className="overflow-hidden">
-            <h2 className={`font-display text-3xl font-bold tracking-tight transition-all duration-700 ${
+            <h2 className={`font-display text-2xl sm:text-3xl font-bold tracking-tight transition-all duration-700 ${
               ctaVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
             }`}>
               Bridge the Gap Between Plant Control & Enterprise Analytics
             </h2>
           </div>
-          <p className={`max-w-4xl text-sm sm:text-base leading-7 text-slate-300 transition-all duration-700 delay-150 ${
+          <p className={`max-w-4xl text-sm sm:text-base leading-6 sm:leading-7 text-slate-300 transition-all duration-700 delay-150 ${
             ctaVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
           }`}>
             Schedule an architectural review with our industrial IT-OT integration specialists to transform raw telemetry into high-value executive intelligence.
@@ -247,7 +236,7 @@ export default function HomePage() {
           <div className={`pt-2 transition-all duration-700 delay-300 ${
             ctaVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
           }`}>
-            <Link to="/contact" className="action-link bg-sky-500 border-sky-400 text-white hover:bg-sky-400 hover:text-white shadow-lg shadow-sky-500/25">
+            <Link to="/contact" className="action-link w-full sm:w-auto justify-center bg-sky-500 border-sky-400 text-white hover:bg-sky-400 hover:text-white shadow-lg shadow-sky-500/25">
               Contact Our Team →
             </Link>
           </div>
