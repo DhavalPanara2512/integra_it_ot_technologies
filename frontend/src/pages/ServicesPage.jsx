@@ -1,4 +1,5 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import PageHero from "../components/sections/PageHero";
 import SectionHeading from "../components/sections/SectionHeading";
 import CustomSymbolLibrary from "../components/services/CustomSymbolLibrary";
@@ -19,6 +20,32 @@ export default function ServicesPage() {
   const [selectedSymbolIdx, setSelectedSymbolIdx] = useState(0);
   const [formState, setFormState] = useState({ mode: null, kind: "Contact Us", target: "" });
   const [toastMsg, setToastMsg] = useState("");
+
+  const [searchParams] = useSearchParams();
+
+  // On mount (and when ?domain= param changes), jump to the right service domain
+  useEffect(() => {
+    const domainId = searchParams.get("domain");
+    if (domainId) {
+      const idx = serviceDomains.findIndex((d) => d.id === domainId);
+      if (idx !== -1) {
+        setActiveDomainIdx(idx);
+        setFormState({ mode: null, kind: "Contact Us", target: "" });
+        if (serviceDomains[idx]?.isSymbolLibrary) setSymbolViewMode("gallery");
+        // Scroll to workspace after short delay to allow paint
+        setTimeout(() => {
+          const el = document.getElementById("services-workspace");
+          if (el) {
+            const header = document.querySelector("header");
+            const offset = header ? Math.ceil(header.getBoundingClientRect().height) + 18 : 96;
+            const top = el.getBoundingClientRect().top + window.scrollY - offset;
+            window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+          }
+        }, 100);
+      }
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchParams]);
 
   const workspaceRef = useRef(null);
   const workspaceGridRef = useRef(null);

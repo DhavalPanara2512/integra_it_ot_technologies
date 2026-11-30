@@ -56,7 +56,7 @@ export const serviceDomains = [
     id: "pi-engineering",
     num: "01",
     title: "AVEVA PI System Engineering",
-    image: "/legacy-assets/images/pi-system.jpg",
+    image: "/legacy-assets/images/pi-system-hero.jpg",
     desc: "End-to-end architecture, installation, migration, and performance optimization for enterprise AVEVA PI infrastructures.",
     bullets: [
       "PI Data Archive, PI Asset Framework (PI AF), PI Analysis & Event Frames deployment",
@@ -95,7 +95,7 @@ export const serviceDomains = [
     id: "scada-automation",
     num: "03",
     title: "SCADA & Automation Systems",
-    image: "/legacy-assets/images/scada.jpg",
+    image: "/legacy-assets/images/scada-hero.jpg",
     desc: "Reliable plant-floor control integration, PLC/DCS telemetry acquisition, and high-performance operator HMI screens.",
     bullets: [
       "Multi-vendor PLC, RTU, and DCS data acquisition & protocol bridging",
@@ -126,7 +126,7 @@ export const serviceDomains = [
     id: "operational-analytics",
     num: "04",
     title: "Operational Data Analytics",
-    image: "/legacy-assets/images/powerbi.jpg",
+    image: "/legacy-assets/images/analytics-hero.jpg",
     desc: "Transform raw time-series process historians into actionable OEE, energy efficiency, and predictive reliability dashboards.",
     bullets: [
       "ISO 50001 energy & utility consumption modeling across plant feeders",
@@ -157,7 +157,7 @@ export const serviceDomains = [
     id: "ot-cybersecurity",
     num: "05",
     title: "Industrial OT Cybersecurity",
-    image: "/legacy-assets/images/cybersecurity.jpg",
+    image: "/legacy-assets/images/cybersecurity-hero.jpg",
     desc: "Hardening industrial control networks, DCOM/OPC tunnels, and PI System tiers against unauthorized access.",
     bullets: [
       "Purdue Model network segmentation & DMZ PI-to-PI relay architecture",
@@ -188,7 +188,7 @@ export const serviceDomains = [
     id: "amc-support",
     num: "06",
     title: "Annual Maintenance Contracts (AMC)",
-    image: "/legacy-assets/images/company-bg.jpg",
+    image: "/legacy-assets/images/amc-hero.jpg",
     desc: "Proactive preventive health checks, tag/interface diagnostics, and rapid SLA support for mission-critical PI Systems.",
     bullets: [
       "Scheduled PI Data Archive, buffer subsystem, and interface health audits",
@@ -219,7 +219,7 @@ export const serviceDomains = [
     id: "it-ot-integration",
     num: "07",
     title: "IT/OT Network Integration",
-    image: "/legacy-assets/images/about-banner.jpg",
+    image: "/legacy-assets/images/it-ot-hero.jpg",
     desc: "Seamless, secure data exchange bridging shop-floor control systems with enterprise ERP, LIMS, and cloud ecosystems.",
     bullets: [
       "Bi-directional PI Web API & SQL Server integration bridges",
